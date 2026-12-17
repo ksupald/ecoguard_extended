@@ -1,0 +1,37 @@
+[
+  {
+    "id": 1,
+    "name": "Dal Lake",
+    "lat": 34.12,
+    "lng": 74.86,
+    "type": "water"
+  },
+  {
+    "id": 2,
+    "name": "Wular Lake",
+    "lat": 34.38,
+    "lng": 74.55,
+    "type": "water"
+  },
+  {
+    "id": 3,
+    "name": "Chilika Lake",
+    "lat": 19.72,
+    "lng": 85.32,
+    "type": "water"
+  },
+  {
+    "id": 4,
+    "name": "Kolleru Lake",
+    "lat": 16.61,
+    "lng": 81.2,
+    "type": "water"
+  },
+  {
+    "id": 5,
+    "name": "Sambhar Salt Lake",
+    "lat": 26.92,
+    "lng": 75.08,
+    "type": "water"
+  }
+]

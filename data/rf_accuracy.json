@@ -1,0 +1,49 @@
+{
+  "overall_accuracy": 0.8473,
+  "kappa": 0.7714,
+  "classes": [
+    "other",
+    "forest",
+    "water"
+  ],
+  "confusion_matrix": [
+    [
+      368,
+      68,
+      34
+    ],
+    [
+      80,
+      347,
+      5
+    ],
+    [
+      23,
+      3,
+      473
+    ]
+  ],
+  "producers_accuracy": [
+    [
+      0.7773109243697479
+    ],
+    [
+      0.8174097664543525
+    ],
+    [
+      0.942
+    ]
+  ],
+  "consumers_accuracy": [
+    [
+      0.7905982905982906,
+      0.8261802575107297,
+      0.9181286549707602
+    ]
+  ],
+  "n_train": 3353,
+  "n_test": 1401,
+  "n_trees": 100,
+  "train_year": 2021,
+  "labels": "ESA WorldCover v200 (2021)"
+}

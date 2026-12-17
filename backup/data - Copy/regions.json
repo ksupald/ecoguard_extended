@@ -1,0 +1,73 @@
+[
+  {
+    "id": 1, "module": "forest", "name": "Talabira",
+    "lat": 21.735, "lon": 83.989, "buffer_km": 6,
+    "year_before": 2019, "year_after": 2024,
+    "area_before": 36.44, "area_after": 22.14, "change_km2": -14.3, "change_pct": -39.25,
+    "risk": "High", "image": "forest_talabira.png", "priority_rank": 1,
+    "species_priority_rank": 1, "composite_risk_score": 0.694, "overall_rank": 1,
+    "zone": "Red", "recommended_action": "Immediate protection and field verification",
+    "species": [
+      { "name": "Asian Elephant", "weight": 4, "iucn": "EN" },
+      { "name": "Leopard", "weight": 3, "iucn": "VU" },
+      { "name": "Sloth Bear", "weight": 3, "iucn": "VU" }
+    ]
+  },
+  {
+    "id": 2, "module": "forest", "name": "Hasdeo Arand",
+    "lat": 22.55, "lon": 82.5, "buffer_km": 20,
+    "year_before": 2019, "year_after": 2024,
+    "area_before": 1000.97, "area_after": 932.21, "change_km2": -68.77, "change_pct": -6.87,
+    "risk": "Low", "image": "forest_hasdeo_arand.png", "priority_rank": 2,
+    "species_priority_rank": 3, "composite_risk_score": 0.455, "overall_rank": 3,
+    "zone": "Orange", "recommended_action": "Close monitoring and local action plan",
+    "species": [
+      { "name": "Asian Elephant", "weight": 4, "iucn": "EN" },
+      { "name": "Indian Pangolin", "weight": 4, "iucn": "EN" },
+      { "name": "Leopard", "weight": 3, "iucn": "VU" },
+      { "name": "Sloth Bear", "weight": 3, "iucn": "VU" }
+    ]
+  },
+  {
+    "id": 3, "module": "forest", "name": "Buxwaha",
+    "lat": 24.25, "lon": 79.29, "buffer_km": 6,
+    "year_before": 2019, "year_after": 2024,
+    "area_before": 39.01, "area_after": 57.25, "change_km2": 18.24, "change_pct": 46.77,
+    "risk": "Low", "image": "forest_buxwaha.png", "priority_rank": 3,
+    "species_priority_rank": 2, "composite_risk_score": 0.5, "overall_rank": 2,
+    "zone": "Orange", "recommended_action": "Close monitoring and local action plan",
+    "species": [
+      { "name": "Indian White-rumped Vulture", "weight": 5, "iucn": "CR" },
+      { "name": "Tiger", "weight": 4, "iucn": "EN" },
+      { "name": "Leopard", "weight": 3, "iucn": "VU" },
+      { "name": "Sloth Bear", "weight": 3, "iucn": "VU" },
+      { "name": "Chowsingha", "weight": 3, "iucn": "VU" }
+    ]
+  },
+  {
+    "id": 4, "module": "water", "name": "Sambhar Lake",
+    "lat": 26.97, "lon": 75.08, "buffer_km": 15,
+    "year_before": 2019, "year_after": 2024,
+    "area_before": 165.11, "area_after": 164.78, "change_km2": -0.33, "change_pct": -0.2,
+    "risk": "Low", "image": "water_sambhar_lake.png", "priority_rank": 1,
+    "species_priority_rank": 1, "composite_risk_score": 0.202, "overall_rank": 4,
+    "zone": "Green", "recommended_action": "Routine monitoring",
+    "species": [
+      { "name": "Lesser Flamingo", "weight": 2, "iucn": "NT" },
+      { "name": "Greater Flamingo", "weight": 1, "iucn": "LC" }
+    ]
+  },
+  {
+    "id": 5, "module": "water", "name": "Kolleru Lake",
+    "lat": 16.65, "lon": 81.2, "buffer_km": 18,
+    "year_before": 2019, "year_after": 2024,
+    "area_before": 503.77, "area_after": 529.65, "change_km2": 25.88, "change_pct": 5.14,
+    "risk": "Low", "image": "water_kolleru_lake.png", "priority_rank": 2,
+    "species_priority_rank": 2, "composite_risk_score": 0.2, "overall_rank": 5,
+    "zone": "Green", "recommended_action": "Routine monitoring",
+    "species": [
+      { "name": "Spot-billed Pelican", "weight": 2, "iucn": "NT" },
+      { "name": "Painted Stork", "weight": 2, "iucn": "NT" }
+    ]
+  }
+]

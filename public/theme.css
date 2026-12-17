@@ -1,0 +1,100 @@
+/* ============================================================
+   EcoGuard — theme.css (eco overrides on top of Bootstrap 5)
+   ============================================================ */
+:root {
+  --eco-900: #0b3d2e;
+  --eco-800: #0f5a41;
+  --eco-700: #137a52;
+  --eco-500: #1aa66a;
+  --eco-300: #7fd8a8;
+  --eco-100: #e6f6ee;
+  --accent: #f4b740;
+  --ink: #12261f;
+  --muted: #5c6f68;
+}
+
+body { color: var(--ink); background: #f4f8f6; }
+
+/* Navbar */
+.eco-nav { background: var(--eco-900); box-shadow: 0 2px 12px rgba(0,0,0,.15); }
+.eco-nav .navbar-brand { font-size: 1.25rem; letter-spacing: .3px; }
+.brand-accent { color: var(--eco-300); }
+.eco-nav .nav-link { font-weight: 600; border-radius: 8px; padding: .4rem .8rem; transition: background .15s; }
+.eco-nav .nav-link:hover { background: rgba(255,255,255,.1); }
+.eco-nav .nav-link.active { background: var(--eco-700); color: #fff; }
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(700px 320px at 85% -20%, rgba(26,166,106,.45), transparent 60%),
+    linear-gradient(135deg, var(--eco-900) 0%, var(--eco-800) 60%, #12734f 100%);
+}
+.hero .grad {
+  background: linear-gradient(90deg, var(--eco-300), #fff);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.hero .badge { color: var(--eco-800) !important; }
+
+/* Accent button */
+.btn-accent { background: var(--accent); color: #2a1c00; font-weight: 700; border: none; }
+.btn-accent:hover { background: #e0a92e; color: #2a1c00; }
+
+/* Cards / KPI */
+.card { border: 1px solid #dfe9e3; border-radius: 16px; box-shadow: 0 4px 14px rgba(11,61,46,.06); }
+.kpi { text-align: center; padding: 1.1rem .5rem; }
+.kpi-value { font-size: 1.9rem; font-weight: 800; line-height: 1.1; }
+.kpi-label { font-size: .8rem; color: var(--muted); }
+
+/* Maps */
+.mini-map { height: 320px; border-radius: 12px; overflow: hidden; }
+.big-map { height: 480px; border-radius: 12px; overflow: hidden; z-index: 1; }
+
+/* Legend dots */
+.legend { display: flex; gap: 6px; align-items: center; font-size: .85rem; }
+.dot { width: 13px; height: 13px; border-radius: 50%; display: inline-block; margin-right: 5px; vertical-align: middle; }
+.dot-high { background: #e2564d; }
+.dot-med { background: #f0a531; }
+.dot-low { background: #35b06a; }
+
+/* Module launcher */
+.module-list .list-group-item { border-color: #eef4f0; border-radius: 10px !important; margin-bottom: 6px; }
+.module-list .list-group-item:hover { background: var(--eco-100); }
+
+/* Zone badges */
+.zone-Red { background: #e2564d !important; color: #fff !important; }
+.zone-Orange { background: #f0a531 !important; color: #2a1c00 !important; }
+.zone-Green { background: #35b06a !important; color: #fff !important; }
+
+/* IUCN badges */
+.iucn-CR { background:#7b1113!important;color:#fff!important; }
+.iucn-EN { background:#d9480f!important;color:#fff!important; }
+.iucn-VU { background:#e8a400!important;color:#2a1c00!important; }
+.iucn-NT { background:#2f9e44!important;color:#fff!important; }
+.iucn-LC { background:#5c6f68!important;color:#fff!important; }
+
+/* Before / After swipe */
+.ba-compare { position: relative; height: 220px; border-radius: 14px; overflow: hidden; user-select: none; background: #eef4f0; }
+.ba-pane { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 1rem; text-align: center; }
+.ba-before { background: linear-gradient(135deg,#0b3d2e,#137a52); color:#fff; }
+.ba-after { background: linear-gradient(135deg,#7a2f1f,#e2564d); color:#fff; clip-path: inset(0 0 0 50%); }
+.ba-pane .ba-year { font-size: .9rem; letter-spacing: 2px; opacity: .8; }
+.ba-pane .ba-area { font-size: 2.6rem; font-weight: 800; line-height: 1.1; }
+.ba-pane .ba-unit { font-size: .9rem; opacity: .85; }
+.ba-handle { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: #fff; transform: translateX(-50%); cursor: ew-resize; box-shadow: 0 0 8px rgba(0,0,0,.35); }
+.ba-handle span { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); background:#fff; color:#12261f; border-radius: 50%; width: 34px; height: 34px; display:flex; align-items:center; justify-content:center; font-weight: 800; }
+
+/* Insight + chat */
+.insight-box { background: var(--eco-100); border-left: 4px solid var(--eco-500); padding: 1rem; border-radius: 8px; min-height: 70px; white-space: pre-wrap; }
+.chat-box { height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 6px; }
+.chat-msg { max-width: 85%; padding: .55rem .8rem; border-radius: 12px; font-size: .92rem; }
+.chat-msg.bot { background: var(--eco-100); align-self: flex-start; border-bottom-left-radius: 2px; }
+.chat-msg.user { background: var(--eco-700); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+
+/* Charts */
+.chart-wrap { position: relative; height: 300px; }
+.chart-wrap.tall { height: 360px; }
+
+/* Leaflet label */
+.map-label span { background: rgba(11,61,46,.85); color:#fff; padding:1px 6px; border-radius:6px; font-size:.72rem; white-space:nowrap; }
+
+/* Print */

@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "name": "Jim Corbett",
+        "lat": 29.53,
+        "lng": 78.77,
+        "loss": 2.1
+    },
+    {
+        "id": 2,
+        "name": "Sundarbans",
+        "lat": 21.95,
+        "lng": 89.18,
+        "loss": 3.4
+    },
+    {
+        "id": 3,
+        "name": "Kaziranga",
+        "lat": 26.58,
+        "lng": 93.17,
+        "loss": 1.2
+    }
+]

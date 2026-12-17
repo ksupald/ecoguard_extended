@@ -1,0 +1,115 @@
+/* ============================================================
+   EcoGuard — map.js
+   Leaflet map factory + GIS widgets (layers, scale, coords, fullscreen).
+   ============================================================ */
+window.EG = window.EG || {};
+
+const BASEMAPS = {
+  'Light': {
+    url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  },
+  'Dark': {
+    url: 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',
+    attribution: '&copy; OpenStreetMap &copy; CARTO'
+  },
+  'Satellite': {
+    url: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+    attribution: 'Tiles &copy; Esri'
+  }
+};
+
+function tile(key) {
+  const b = BASEMAPS[key] || BASEMAPS.Light;
+  return L.tileLayer(b.url, { maxZoom: 19, attribution: b.attribution });
+}
+
+/* Coordinate readout control */
+function coordControl(map) {
+  const C = L.Control.extend({
+    options: { position: 'bottomright' },
+    onAdd() {
+      this._div = L.DomUtil.create('div', 'coord-readout');
+      this._div.innerHTML = '—';
+      map.on('mousemove', e => {
+        this._div.innerHTML = e.latlng.lat.toFixed(4) + ', ' + e.latlng.lng.toFixed(4);
+      });
+      map.on('mouseout', () => { this._div.innerHTML = '—'; });
+      return this._div;
+    }
+  });
+  return new C();
+}
+
+/* Fullscreen toggle control */
+function fullscreenControl(map, elId) {
+  const C = L.Control.extend({
+    options: { position: 'topright' },
+    onAdd() {
+      const btn = L.DomUtil.create('div', 'fs-btn');
+      btn.innerHTML = '⛶';
+      btn.title = 'Toggle fullscreen';
+      btn.onclick = () => {
+        const el = document.getElementById(elId);
+        if (!document.fullscreenElement) {
+          (el.requestFullscreen || el.webkitRequestFullscreen).call(el);
+        } else {
+          document.exitFullscreen();
+        }
+      };
+      L.DomEvent.disableClickPropagation(btn);
+      return btn;
+    }
+  });
+  return new C();
+}
+
+EG.map = {
+  /* Create (or reuse) a Leaflet map bound to an element id. */
+  create(key, elId, opts = {}) {
+    if (EG.state._maps[key]) {
+      setTimeout(() => EG.state._maps[key].invalidateSize(), 60);
+      return EG.state._maps[key];
+    }
+    const map = L.map(elId, {
+      center: opts.center || [22.5, 82], zoom: opts.zoom || 5, scrollWheelZoom: true
+    });
+
+    const base = {
+      'Light': tile('Light'),
+      'Dark': tile('Dark'),
+      'Satellite': tile('Satellite')
+    };
+    base.Dark.addTo(map);
+
+    if (opts.dashboard) {
+      L.control.layers(base, null, { position: 'topright', collapsed: true }).addTo(map);
+      L.control.scale({ position: 'bottomleft', imperial: false }).addTo(map);
+      map.addControl(coordControl(map));
+      map.addControl(fullscreenControl(map, elId));
+    }
+
+    EG.state._maps[key] = map;
+    setTimeout(() => map.invalidateSize(), 80);
+    return map;
+  },
+
+  /* Fit a map to a list of regions. */
+  fit(map, regions) {
+    if (!regions || !regions.length) return;
+    const b = L.latLngBounds(regions.map(r => [r.lat, r.lon]));
+    map.fitBounds(b.pad(0.35));
+  },
+
+  /* Colour for a region by risk (default) or zone. */
+  color(region, by = 'risk') {
+    return by === 'zone'
+      ? (EG.ZONE_COLORS[region.zone] || '#35b06a')
+      : (EG.RISK_COLORS[region.risk] || '#35b06a');
+  },
+
+  /* Radius in pixels scaled to an area value against a max. */
+  markerRadius(value, max, min = 7, span = 15) {
+    return min + (max > 0 ? Math.min(1, value / max) : 0) * span;
+  }
+};

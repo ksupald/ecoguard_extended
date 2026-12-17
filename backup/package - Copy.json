@@ -1,0 +1,14 @@
+{
+  "name": "ecoguard-phase2",
+  "version": "2.0.0",
+  "description": "EcoGuard phase 2 — web GIS dashboard for forest and water-body change, species risk and conservation zoning",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "type": "commonjs",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

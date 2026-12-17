@@ -1,0 +1,26 @@
+EcoGuard backend (SQLite + login + API) - setup
+
+1. Copy ALL these files over your Node project folder (same names/folders):
+     db.js, seed.js, auth.js, server.js, package.json, .env.example
+     public/js/nav.js, public/index.html
+   (Keep a backup of your old server.js, nav.js, index.html first.)
+
+2. In the project folder:
+     npm install better-sqlite3
+   If this fails on Windows, skip it: Node 22.5+ uses the built-in SQLite
+   automatically. (Check with: node -v)
+
+3. Create .env (copy .env.example). Put your own GEMINI_API_KEY and a long
+   random JWT_SECRET. Never share .env.
+
+4. Load data into the database:
+     npm run seed
+   (Run it again whenever data/regions.json changes.)
+   Optional admin user: set ADMIN_EMAIL and ADMIN_PASSWORD, then run seed.
+
+5. Start:  npm start   ->  http://localhost:3000
+   Sign up from the top bar; the account is saved in data/ecoguard.db.
+
+Endpoints: POST /api/auth/signup, /login    GET /api/auth/me
+           GET /api/regions, /api/regions/:id, /api/metrics
+           GET /api/activity (admin only)

@@ -1,0 +1,5 @@
+# Optional: enable AI insights & chat via Google Gemini (free tier)
+# Get a key at https://aistudio.google.com/apikey
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.0-flash
+PORT=3000
